@@ -1,0 +1,28 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "puberphonia-fae17",
+          "appId": "1:1090405763372:android:d54008e3cbc915a5a28489",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "puberphonia-fae17",
+          "configurations": {
+            "android": "1:1090405763372:android:d54008e3cbc915a5a28489",
+            "ios": "1:1090405763372:ios:73f19b8aab571e42a28489",
+            "macos": "1:1090405763372:ios:73f19b8aab571e42a28489",
+            "web": "1:1090405763372:web:89f7cf7943d5c8f8a28489",
+            "windows": "1:1090405763372:web:29dda1b76b8929d0a28489"
+          }
+        }
+      }
+    }
+  }
+}

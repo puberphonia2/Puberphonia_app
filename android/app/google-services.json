@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1090405763372",
+    "project_id": "puberphonia-fae17",
+    "storage_bucket": "puberphonia-fae17.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1090405763372:android:d54008e3cbc915a5a28489",
+        "android_client_info": {
+          "package_name": "com.example.puberphonia_voice_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqPteKlwvqVp7J79-BgLDRWEAA9wDZDFI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // USERS COLLECTION (/users/{userId})
+    match /users/{userId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // HOSPITALS COLLECTION (/hospitals/{hospitalId})
+    match /hospitals/{hospitalId} {
+      allow read, write: if isSignedIn();
+
+      // Hospital Doctors Subcollection (/hospitals/{hospitalId}/doctors/{doctorId})
+      match /doctors/{doctorId} {
+        allow read, write: if isSignedIn();
+      }
+
+      // Hospital Patients Subcollection (/hospitals/{hospitalId}/patients/{patientId})
+      match /patients/{patientId} {
+        allow read, write: if isSignedIn();
+
+        // Patient Exercises Subcollection (/hospitals/{hospitalId}/patients/{patientId}/exercises/{exerciseId})
+        match /exercises/{exerciseId} {
+          allow read, write: if isSignedIn();
+
+          // Exercise Session Completions Subcollection (/completions/{completionId})
+          match /completions/{completionId} {
+            allow read, write: if isSignedIn();
+          }
+        }
+      }
+    }
+
+    // EXERCISES COLLECTION
+    match /exercises/{exerciseId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // ASSIGNMENTS COLLECTION
+    match /assignments/{assignmentId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // RECORDINGS COLLECTION
+    match /recordings/{recordingId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // EXERCISE HISTORY COLLECTION
+    match /exercise_history/{historyId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // DOCTOR FEEDBACK COLLECTION
+    match /doctor_feedback/{feedbackId} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}
